@@ -104,6 +104,15 @@ Exit condition:
 
 Goal: modernize the build system without rewriting the application.
 
+Implementation started on 2026-10-01:
+
+- WXT owns the MV3 extension entry point at `entrypoints/newtab/` and builds the extension to `dist/extension/`.
+- Vite builds the standalone page from `src/index.html` to `dist/web/`; it shares the existing application entry module.
+- `scripts/prepare-public-assets.mjs` stages the existing icons, locale files, and early background script for WXT and Vite's public asset handling.
+- `npm run build` produces the unpacked Chrome extension, its versioned ZIP, and the standalone page.
+- Development commands are `npm run start` for the extension and `npm run dev:web` for the standalone page.
+- WXT and Vite production builds and the WXT development build have succeeded. Webpack configuration and build dependencies have been removed.
+
 Tasks:
 
 - add WXT
@@ -127,6 +136,14 @@ Exit condition:
 Goal: introduce type safety without changing the UI architecture yet.
 
 Start with data structures instead of DOM-heavy components.
+
+Implementation started on 2026-10-02:
+
+- Added TypeScript 6 with a strict project configuration based on WXT's generated TypeScript settings and an `npm run typecheck` command.
+- Added shared domain models for application state, persisted snapshots, bookmarks, groups, layouts, and theme settings.
+- Converted the state store, bookmark/group/theme defaults, and selected color, date, string, and object-path utilities to TypeScript.
+- Added a typed persisted-snapshot helper used by the existing data module when saving and loading browser storage.
+- JavaScript interoperability remains enabled with `allowJs`; `checkJs` stays off while the remaining legacy modules are migrated.
 
 Priority order:
 

@@ -7,6 +7,7 @@ import { version } from '../version';
 import { update } from '../update';
 import { backgroundImageStorage } from '../backgroundImageStorage';
 import { APP_NAME, APP_STORAGE_KEY } from '../../constant';
+import { createPersistedSnapshot, parsePersistedSnapshot } from './snapshot';
 
 import { Modal } from '../modal';
 import { ImportForm } from '../importForm';
@@ -321,12 +322,11 @@ data.releaseBackgroundImages = (previous, snapshot) => {
 
 data.save = () => {
   const previous = data.load();
-  const snapshot = {
-    [APP_STORAGE_KEY]: true,
+  const snapshot = createPersistedSnapshot({
     version: version.number,
     state: state.get.current(),
     bookmark: bookmark.all
-  };
+  });
 
   data.set(APP_STORAGE_KEY, backgroundImageStorage.serialize(snapshot));
 
@@ -334,8 +334,10 @@ data.save = () => {
 };
 
 data.load = () => {
-  if (data.get(APP_STORAGE_KEY) !== null && data.get(APP_STORAGE_KEY) !== undefined) {
-    let dataToLoad = JSON.parse(data.get(APP_STORAGE_KEY));
+  const serializedData = data.get(APP_STORAGE_KEY);
+
+  if (serializedData !== null && serializedData !== undefined) {
+    let dataToLoad = parsePersistedSnapshot(serializedData);
 
     if (dataToLoad.version !== version.number) {
       data.backup(dataToLoad);
@@ -364,12 +366,11 @@ data.wipe = {
 
     bookmark.reset();
 
-    data.set(APP_STORAGE_KEY, JSON.stringify({
-      [APP_STORAGE_KEY]: true,
+    data.set(APP_STORAGE_KEY, JSON.stringify(createPersistedSnapshot({
       version: version.number,
       state: state.get.default(),
       bookmark: bookmark.all
-    }));
+    })));
 
     await data.releaseBackgroundImages(previous, data.load()).catch(console.error);
 

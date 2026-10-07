@@ -1,4 +1,16 @@
-export const dateTime = () => {
+export interface DateTimeParts {
+  date: number;
+  day: number;
+  year: number;
+  hours: number;
+  milliseconds: number;
+  minutes: number;
+  month: number;
+  monthString: string;
+  seconds: number;
+}
+
+export const dateTime = (): DateTimeParts => {
 
   const date = new Date();
 
@@ -14,7 +26,7 @@ export const dateTime = () => {
     milliseconds: date.getMilliseconds(),
     minutes: date.getMinutes(),
     month: date.getMonth(),
-    monthString: month[date.getMonth()],
+    monthString: month[date.getMonth()] as string,
     seconds: date.getSeconds()
   };
 

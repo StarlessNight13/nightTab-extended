@@ -4,8 +4,19 @@
   "description": "NightlyTab is an independent, unofficial GPL-3.0 fork of nightTab with customizable bookmarks, layouts, themes, and backgrounds.",
   "main": "index.js",
   "scripts": {
-    "start": "webpack serve --open --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js",
+    "postinstall": "wxt prepare --config ./wxt.config.js",
+    "start": "wxt --config ./wxt.config.js --browser chrome --mv3",
+    "prestart": "node scripts/prepare-public-assets.mjs",
+    "dev:web": "vite --config vite.config.cjs",
+    "predev:web": "node scripts/prepare-public-assets.mjs",
+    "build": "npm run build:extension && npm run build:web",
+    "build:extension": "wxt zip --config ./wxt.config.js --browser chrome --mv3",
+    "prebuild:extension": "node scripts/prepare-public-assets.mjs",
+    "build:web": "vite build --config vite.config.cjs",
+    "prebuild:web": "node scripts/prepare-public-assets.mjs",
+    "zip": "wxt zip --config ./wxt.config.js --browser chrome --mv3",
+    "prezip": "node scripts/prepare-public-assets.mjs",
+    "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.cjs",
     "lint": "eslint"
   },
@@ -36,23 +47,14 @@
   },
   "homepage": "https://github.com/StarlessNight13/nightTab-extended#readme",
   "devDependencies": {
-    "copy-webpack-plugin": "^12.0.2",
-    "css-loader": "^7.1.2",
-    "css-minimizer-webpack-plugin": "^7.0.0",
     "eslint": "^9.5.0",
-    "html-webpack-plugin": "^5.6.0",
     "lucide-static": "^1.48.0",
-    "mini-css-extract-plugin": "^2.9.0",
     "moment": "^2.30.1",
     "simple-icons": "^16.33.0",
     "sortablejs": "^1.15.2",
-    "style-loader": "^4.0.0",
-    "terser-webpack-plugin": "^5.3.10",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.2",
     "webfontloader": "^1.6.28",
-    "webpack": "^5.92.1",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^5.0.4",
-    "webpack-merge": "^5.10.0",
-    "zip-webpack-plugin": "^4.0.1"
+    "wxt": "^0.21.4"
   }
 }

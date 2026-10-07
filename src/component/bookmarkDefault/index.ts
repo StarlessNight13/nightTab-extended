@@ -1,6 +1,7 @@
 import filterSettings from '../bookmarkImageFilter/index.cjs';
+import type { BookmarkItem } from '../../types/domain';
 
-export const bookmarkDefault = {
+export const bookmarkDefault: BookmarkItem = {
   url: '',
   display: {
     alignment: 'center-center',

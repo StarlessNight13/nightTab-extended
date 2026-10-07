@@ -15,17 +15,21 @@ The source and this fork's modifications are distributed under **GNU GPL-3.0-onl
 
 ## Build and local installation
 
-Requirements: Node.js and npm.
+Requirements: Node.js 22 or later and npm.
 
 ```sh
 npm ci
+npm run typecheck
 npm run build
 ```
 
-The build creates a development-ready extension directory at `dist/web/` and a store-package ZIP at `dist/extension/`.
+The typecheck covers the migrated TypeScript modules. The build uses WXT for the extension and Vite for the standalone page. It creates the unpacked MV3 extension at `dist/extension/chrome-mv3/`, a store-package ZIP at `dist/extension/NightlyTab_7.6.0.zip`, and the standalone web build at `dist/web/`.
 
-- **Chrome and Chromium browsers:** open the browser's extensions page, enable developer mode, and load `dist/web/` as an unpacked extension.
-- **Firefox:** the manifest includes a dedicated Gecko add-on ID for a future signed release. For development, load the extension from `about:debugging`.
+- **Chrome and Chromium browsers:** open the browser's extensions page, enable developer mode, and load `dist/extension/chrome-mv3/` as an unpacked extension.
+- **Firefox:** the manifest retains its dedicated Gecko add-on ID. For development, load `dist/extension/chrome-mv3/` as a temporary add-on from `about:debugging`.
+- **Standalone web page:** run `npm run dev:web` for Vite's local server, or deploy the contents of `dist/web/` to GitHub Pages.
+
+Run `npm run start` to use WXT's extension development server. It writes the development extension to `dist/extension/chrome-mv3-dev/`.
 
 Store listings are not published yet. Draft listing and release notes are in [docs/STORE_LISTING.md](docs/STORE_LISTING.md).
 

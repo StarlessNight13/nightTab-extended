@@ -1,6 +1,8 @@
-const bookmarkPreset = {};
+import type { BookmarkGroup } from '../../types/domain';
 
-bookmarkPreset.get = () => {
+const bookmarkPreset: { get: () => BookmarkGroup[] } = {} as { get: () => BookmarkGroup[] };
+
+bookmarkPreset.get = (): BookmarkGroup[] => {
   return [{
     name: { text: 'Cool stuff', show: true },
     collapse: false,

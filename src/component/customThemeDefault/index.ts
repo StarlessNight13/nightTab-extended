@@ -1,6 +1,7 @@
 import { state } from '../state';
+import type { ThemePreset } from '../../types/domain';
 
-export const customThemeDefault = () => {
+export const customThemeDefault = (): ThemePreset => {
   return {
     name: '',
     color: { range: { primary: { h: state.get.current().theme.color.range.primary.h, s: state.get.current().theme.color.range.primary.s } }, contrast: state.get.current().theme.color.contrast },

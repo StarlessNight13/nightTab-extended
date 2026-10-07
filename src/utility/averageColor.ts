@@ -1,4 +1,6 @@
-export const averageColor = function(rgb1, rgb2) {
+import type { RgbColor } from '../types/domain';
+
+export const averageColor = (rgb1: RgbColor, rgb2: RgbColor): RgbColor => {
 
   return {
     r: Math.round(Math.sqrt(Math.pow(rgb1.r, 1.75) + Math.pow(rgb2.r, 1.75) / 2)),

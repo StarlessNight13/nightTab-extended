@@ -1,8 +1,14 @@
+export interface MinMaxOptions {
+  min?: number;
+  max?: number;
+  value?: number;
+}
+
 export const minMax = ({
   min = 0,
   max = 0,
   value = 0
-} = {}) => {
+}: MinMaxOptions = {}): number => {
 
   if (value > max) {
 
@@ -12,7 +18,7 @@ export const minMax = ({
 
     return min;
 
-  } else if (isNaN(value)) {
+  } else if (Number.isNaN(value)) {
 
     return min;
 

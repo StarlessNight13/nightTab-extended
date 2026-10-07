@@ -1,4 +1,6 @@
-export const groupDefault = {
+import type { BookmarkGroup } from '../../types/domain';
+
+export const groupDefault: BookmarkGroup = {
   name: { text: '', show: true },
   collapse: false,
   toolbar: {

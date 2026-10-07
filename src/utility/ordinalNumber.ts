@@ -1,4 +1,4 @@
-export const ordinalNumber = (number) => {
+export const ordinalNumber = (number: number): string => {
 
   var j = number % 10;
 

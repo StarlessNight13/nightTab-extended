@@ -1,6 +1,30 @@
-const state = {};
+import type { ApplicationState, PersistedSnapshot } from '../../types/domain';
 
-state.current = {};
+interface StateStore {
+  current: ApplicationState;
+  default: ApplicationState;
+  minMax: Record<string, unknown>;
+  step: Record<string, unknown>;
+  option: Record<string, unknown>;
+  get: {
+    current: () => ApplicationState;
+    default: () => ApplicationState;
+    minMax: () => Record<string, unknown>;
+    step: () => Record<string, unknown>;
+    option: () => Record<string, unknown>;
+  };
+  set: {
+    restore: {
+      setup: (dataToRestore: PersistedSnapshot) => void;
+      theme: (dataToRestore: PersistedSnapshot) => void;
+    };
+    default: () => void;
+  };
+}
+
+const state = {} as StateStore;
+
+state.current = {} as ApplicationState;
 
 state.default = {
   language: 'system',
