@@ -11,6 +11,7 @@ import { bookmark } from '../bookmark';
 import { groupAndBookmark } from '../groupAndBookmark';
 import { customTheme } from '../customTheme';
 import { themeSetting } from '../menuContent/themeSetting';
+import { ensureBackgroundPond } from '../backgroundPond';
 
 import { Button } from '../button';
 import { Modal } from '../modal';
@@ -60,6 +61,8 @@ export const CustomThemeTile = function({
 
         state.get.current().theme.background = newCustomThemeData.theme.background;
 
+        ensureBackgroundPond(state.get.current().theme.background);
+
         state.get.current().theme.radius = newCustomThemeData.theme.radius;
 
         state.get.current().theme.shadow = newCustomThemeData.theme.shadow;
@@ -91,6 +94,8 @@ export const CustomThemeTile = function({
         theme.background.video.clear();
 
         theme.background.video.render();
+
+        theme.background.pond.render();
 
         themeSetting.control.style.update();
 
@@ -198,6 +203,14 @@ export const CustomThemeTile = function({
 
         themeSetting.control.background.video.vignette.range.update();
 
+        themeSetting.control.background.pond.animate.update();
+
+        themeSetting.control.background.pond.themeColors.update();
+
+        themeSetting.control.background.pond.opacity.update();
+
+        themeSetting.control.background.pond.speed.update();
+
         themeSetting.control.opacity.general.update();
 
         themeSetting.control.opacity.toolbar.update();
@@ -244,6 +257,7 @@ export const CustomThemeTile = function({
           'theme.background.video.vignette.opacity',
           'theme.background.video.vignette.start',
           'theme.background.video.vignette.end',
+          'theme.background.pond.opacity',
           'theme.background.gradient.angle',
           'theme.background.gradient.start.rgb.r',
           'theme.background.gradient.start.rgb.g',

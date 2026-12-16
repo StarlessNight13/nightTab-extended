@@ -623,6 +623,38 @@
     "message": "Băng hình",
     "description": "Radio for background type video."
   },
+  "menuContentThemeBackgroundTypePond": {
+    "message": "Koi pond",
+    "description": "Radio for background type pond."
+  },
+  "menuContentThemeBackgroundPondAnimate": {
+    "message": "Animate",
+    "description": "Checkbox for background pond animation."
+  },
+  "menuContentThemeBackgroundPondThemeColors": {
+    "message": "Use theme colors",
+    "description": "Checkbox for background pond theme colors."
+  },
+  "menuContentThemeBackgroundPondThemeColorsDescription": {
+    "message": "Recolor the pond from your theme accent and primary palette instead of the original koi colors.",
+    "description": "Description for background pond theme colors."
+  },
+  "menuContentThemeBackgroundPondOpacity": {
+    "message": "Opacity",
+    "description": "Range background pond opacity."
+  },
+  "menuContentThemeBackgroundPondSpeed": {
+    "message": "Speed",
+    "description": "Range background pond speed."
+  },
+  "menuContentThemeBackgroundPondHelperPara1": {
+    "message": "An ASCII koi pond: fish made of characters swim around lily pads. Click an empty area of the page to make ripples.",
+    "description": "Helper text for background pond."
+  },
+  "menuContentThemeBackgroundPondHelperPara2": {
+    "message": "Animation respects your system reduced-motion setting and pauses when this tab is hidden. Based on koi-newtab by aliplfrh.",
+    "description": "Helper text for background pond motion."
+  },
   "menuContentThemeBackgroundColor": {
     "message": "Màu nền",
     "description": "Label for background colour."

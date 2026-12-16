@@ -627,6 +627,32 @@ update.mod['7.5.0'] = function(data) {
 
 };
 
+update.mod['7.7.0'] = function(data) {
+
+  const pond = { opacity: 100, speed: 100, animate: true, themeColors: false };
+
+  if (data.state.theme && data.state.theme.background) {
+
+    data.state.theme.background.pond = { ...pond, ...(data.state.theme.background.pond || {}) };
+
+    if (data.state.theme.custom && Array.isArray(data.state.theme.custom.all)) {
+
+      data.state.theme.custom.all.forEach((item) => {
+
+        if (item.background) {
+          item.background.pond = { ...pond, ...(item.background.pond || {}) };
+        }
+
+      });
+
+    }
+
+  }
+
+  return data;
+
+};
+
 update.run = (data) => {
 
   // loop over all updates in mod.all object

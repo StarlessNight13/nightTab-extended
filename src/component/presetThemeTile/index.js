@@ -7,6 +7,7 @@ import { header } from '../header';
 import { bookmark } from '../bookmark';
 import { groupAndBookmark } from '../groupAndBookmark';
 import { themeSetting } from '../menuContent/themeSetting';
+import { ensureBackgroundPond } from '../backgroundPond';
 
 import { Button } from '../button';
 
@@ -52,6 +53,8 @@ export const PresetThemeTile = function ({
 
         state.get.current().theme.background = newPresetData.background;
 
+        ensureBackgroundPond(state.get.current().theme.background);
+
         state.get.current().theme.radius = newPresetData.radius;
 
         state.get.current().theme.shadow = newPresetData.shadow;
@@ -83,6 +86,8 @@ export const PresetThemeTile = function ({
         theme.background.video.clear();
 
         theme.background.video.render();
+
+        theme.background.pond.render();
 
         themeSetting.control.style.update();
 
@@ -190,6 +195,14 @@ export const PresetThemeTile = function ({
 
         themeSetting.control.background.video.vignette.range.update();
 
+        themeSetting.control.background.pond.animate.update();
+
+        themeSetting.control.background.pond.themeColors.update();
+
+        themeSetting.control.background.pond.opacity.update();
+
+        themeSetting.control.background.pond.speed.update();
+
         themeSetting.control.opacity.general.update();
 
         themeSetting.control.opacity.toolbar.update();
@@ -236,6 +249,7 @@ export const PresetThemeTile = function ({
           'theme.background.video.vignette.opacity',
           'theme.background.video.vignette.start',
           'theme.background.video.vignette.end',
+          'theme.background.pond.opacity',
           'theme.background.gradient.angle',
           'theme.background.gradient.start.rgb.r',
           'theme.background.gradient.start.rgb.g',

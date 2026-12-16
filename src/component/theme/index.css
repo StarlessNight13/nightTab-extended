@@ -341,11 +341,30 @@
   pointer-events: none;
 }
 
+.theme-background-type-pond-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-color: #191919;
+  opacity: calc(var(--theme-background-pond-opacity) / 100);
+}
+
+.theme-background-type-pond canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .is-theme-background-type-theme .theme-background-type-theme,
 .is-theme-background-type-accent .theme-background-type-accent,
 .is-theme-background-type-color .theme-background-type-color,
 .is-theme-background-type-gradient .theme-background-type-gradient,
 .is-theme-background-type-image .theme-background-type-image,
-.is-theme-background-type-video .theme-background-type-video {
+.is-theme-background-type-video .theme-background-type-video,
+.is-theme-background-type-pond .theme-background-type-pond {
   opacity: 1;
 }

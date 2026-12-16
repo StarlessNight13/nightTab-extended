@@ -35,6 +35,19 @@ To build the project use:
 A web ready folder will be created in `/dist/web/`.
 A browser addon/extension ready zip will be created in `/dist/extension/`.
 
+### Install a local testing build
+
+Install dependencies and build the extension:
+
+```sh
+npm ci
+npm run build
+```
+
+For Chrome or another Chromium based browser, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the `dist/web/` folder. After rebuilding, use the extension's reload button on that page to load the changes.
+
+For Firefox, open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…**, and select `dist/web/manifest.json`. Firefox removes temporary add-ons when it closes, so this is suitable for a test session; a persistent Firefox install needs a signed add-on.
+
 # Screenshots
 
 [![nightTab Demo](asset/screenshot/screenshot-001.png)](https://zombiefox.github.io/nightTab/)

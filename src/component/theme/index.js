@@ -8,6 +8,7 @@ import { groupAndBookmark } from '../groupAndBookmark';
 import { themeSetting } from '../menuContent/themeSetting';
 
 import { Video } from '../video';
+import { Pond, getBackgroundPondSettings, ensureBackgroundPond, buildBackgroundPondPalette } from '../backgroundPond';
 
 import { node } from '../../utility/node';
 import { convertColor } from '../../utility/convertColor';
@@ -341,8 +342,13 @@ theme.background = {
         accent: node('div|class:theme-background-type-video-accent'),
         vignette: node('div|class:theme-background-type-video-vignette')
       },
+      pond: {
+        pondElement: node('div|class:theme-background-type theme-background-type-pond'),
+        wrap: node('div|class:theme-background-type-pond-wrap')
+      }
     },
-    video: false
+    video: false,
+    pond: false
   }
 };
 
@@ -367,6 +373,13 @@ theme.background.area = {
           theme.background.element.type.video.videoElement.appendChild(theme.background.element.type.video.accent);
           theme.background.element.type.video.videoElement.appendChild(theme.background.element.type.video.vignette);
           theme.background.element.background.appendChild(theme.background.element.type.video.videoElement);
+
+          break;
+
+        case 'pond':
+
+          theme.background.element.type.pond.pondElement.appendChild(theme.background.element.type.pond.wrap);
+          theme.background.element.background.appendChild(theme.background.element.type.pond.pondElement);
 
           break;
 
@@ -489,7 +502,57 @@ theme.background.video = {
   }
 };
 
+theme.background.pond = {
+  render: () => {
+
+    ensureBackgroundPond(state.get.current().theme.background);
+
+    if (!theme.background.element.pond) {
+
+      theme.background.element.pond = new Pond({
+        getSettings: () => {
+          return getBackgroundPondSettings(state.get.current().theme.background);
+        },
+        getPalette: () => {
+          const currentTheme = state.get.current().theme;
+
+          return buildBackgroundPondPalette({
+            accent: currentTheme.accent.hsl,
+            primary: {
+              h: currentTheme.color.range.primary.h,
+              s: currentTheme.color.range.primary.s,
+              start: currentTheme.color.contrast.start,
+              end: currentTheme.color.contrast.end
+            }
+          });
+        },
+        isActive: () => {
+          return state.get.current().theme.background.type === 'pond';
+        }
+      });
+
+      theme.background.element.pond.bind.add();
+
+      theme.background.element.type.pond.wrap.appendChild(theme.background.element.pond.canvas);
+
+    } else {
+
+      theme.background.element.pond.sync();
+
+    }
+
+  },
+  sync: () => {
+
+    if (theme.background.element.pond) {
+      theme.background.element.pond.sync();
+    }
+
+  }
+};
+
 theme.init = () => {
+  ensureBackgroundPond(state.get.current().theme.background);
   theme.style.initial();
   theme.style.bind();
   theme.color.render();
@@ -500,6 +563,7 @@ theme.init = () => {
   theme.background.area.render();
   theme.background.image.render();
   theme.background.video.render();
+  theme.background.pond.render();
   applyCSSVar([
     'theme.accent.rgb.r',
     'theme.accent.rgb.g',
@@ -534,6 +598,7 @@ theme.init = () => {
     'theme.background.video.vignette.opacity',
     'theme.background.video.vignette.start',
     'theme.background.video.vignette.end',
+    'theme.background.pond.opacity',
     'theme.background.gradient.angle',
     'theme.background.gradient.start.rgb.r',
     'theme.background.gradient.start.rgb.g',

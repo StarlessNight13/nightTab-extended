@@ -223,6 +223,7 @@ export const ToolbarControl = function() {
         case 'theme':
         case 'image':
         case 'video':
+        case 'pond':
 
           remove();
 

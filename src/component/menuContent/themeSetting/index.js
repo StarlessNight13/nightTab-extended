@@ -14,6 +14,7 @@ import { accentPreset } from '../../accentPreset';
 import { customTheme } from '../../customTheme';
 import { groupAndBookmark } from '../../groupAndBookmark';
 import { backgroundImageStorage, backgroundImageUploadLimit, getBackgroundImageSource } from '../../backgroundImageStorage';
+import { ensureBackgroundPond } from '../../backgroundPond';
 
 import { supportSetting } from '../../menuContent/supportSetting';
 
@@ -245,6 +246,11 @@ themeSetting.disable = () => {
     case 'theme':
     case 'accent':
       themeSetting.control.background.color.disable();
+      themeSetting.control.background.pond.animate.disable();
+      themeSetting.control.background.pond.themeColors.disable();
+      themeSetting.control.background.pond.opacity.disable();
+      themeSetting.control.background.pond.speed.disable();
+      themeSetting.control.background.pond.helper.disable();
       themeSetting.control.background.gradient.angle.disable();
       themeSetting.control.background.gradient.start.disable();
       themeSetting.control.background.gradient.end.disable();
@@ -269,6 +275,11 @@ themeSetting.disable = () => {
       break;
 
     case 'color':
+      themeSetting.control.background.pond.animate.disable();
+      themeSetting.control.background.pond.themeColors.disable();
+      themeSetting.control.background.pond.opacity.disable();
+      themeSetting.control.background.pond.speed.disable();
+      themeSetting.control.background.pond.helper.disable();
       themeSetting.control.background.color.enable();
       themeSetting.control.background.gradient.angle.disable();
       themeSetting.control.background.gradient.start.disable();
@@ -294,6 +305,11 @@ themeSetting.disable = () => {
       break;
 
     case 'gradient':
+      themeSetting.control.background.pond.animate.disable();
+      themeSetting.control.background.pond.themeColors.disable();
+      themeSetting.control.background.pond.opacity.disable();
+      themeSetting.control.background.pond.speed.disable();
+      themeSetting.control.background.pond.helper.disable();
       themeSetting.control.background.color.disable();
       themeSetting.control.background.gradient.angle.enable();
       themeSetting.control.background.gradient.start.enable();
@@ -319,6 +335,11 @@ themeSetting.disable = () => {
       break;
 
     case 'image':
+      themeSetting.control.background.pond.animate.disable();
+      themeSetting.control.background.pond.themeColors.disable();
+      themeSetting.control.background.pond.opacity.disable();
+      themeSetting.control.background.pond.speed.disable();
+      themeSetting.control.background.pond.helper.disable();
       themeSetting.control.background.color.disable();
       themeSetting.control.background.gradient.angle.disable();
       themeSetting.control.background.gradient.start.disable();
@@ -344,6 +365,11 @@ themeSetting.disable = () => {
       break;
 
     case 'video':
+      themeSetting.control.background.pond.animate.disable();
+      themeSetting.control.background.pond.themeColors.disable();
+      themeSetting.control.background.pond.opacity.disable();
+      themeSetting.control.background.pond.speed.disable();
+      themeSetting.control.background.pond.helper.disable();
       themeSetting.control.background.color.disable();
       themeSetting.control.background.gradient.angle.disable();
       themeSetting.control.background.gradient.start.disable();
@@ -366,6 +392,36 @@ themeSetting.disable = () => {
       themeSetting.control.background.video.opacity.enable();
       themeSetting.control.background.video.vignette.opacity.enable();
       themeSetting.control.background.video.vignette.range.enable();
+      break;
+
+    case 'pond':
+      themeSetting.control.background.color.disable();
+      themeSetting.control.background.pond.animate.enable();
+      themeSetting.control.background.pond.themeColors.enable();
+      themeSetting.control.background.pond.opacity.enable();
+      themeSetting.control.background.pond.speed.enable();
+      themeSetting.control.background.pond.helper.enable();
+      themeSetting.control.background.gradient.angle.disable();
+      themeSetting.control.background.gradient.start.disable();
+      themeSetting.control.background.gradient.end.disable();
+      themeSetting.control.background.image.url.disable();
+      themeSetting.control.background.image.urlHelper.disable();
+      themeSetting.control.background.image.blur.disable();
+      themeSetting.control.background.image.grayscale.disable();
+      themeSetting.control.background.image.scale.disable();
+      themeSetting.control.background.image.accent.disable();
+      themeSetting.control.background.image.opacity.disable();
+      themeSetting.control.background.image.vignette.opacity.disable();
+      themeSetting.control.background.image.vignette.range.disable();
+      themeSetting.control.background.video.url.disable();
+      themeSetting.control.background.video.urlHelper.disable();
+      themeSetting.control.background.video.blur.disable();
+      themeSetting.control.background.video.grayscale.disable();
+      themeSetting.control.background.video.scale.disable();
+      themeSetting.control.background.video.accent.disable();
+      themeSetting.control.background.video.opacity.disable();
+      themeSetting.control.background.video.vignette.opacity.disable();
+      themeSetting.control.background.video.vignette.range.disable();
       break;
 
   }
@@ -1379,6 +1435,8 @@ themeSetting.background = (parent) => {
 
   backgroundImage.source = getBackgroundImageSource(backgroundImage);
 
+  ensureBackgroundPond(state.get.current().theme.background);
+
   const updateVideoPlayState = () => {
 
     if (theme.background.element.video) {
@@ -1391,6 +1449,12 @@ themeSetting.background = (parent) => {
 
   };
 
+  const updatePondPlayState = () => {
+
+    theme.background.pond.sync();
+
+  };
+
   themeSetting.control.background = {
     type: new Control_radio({
       object: state.get.current(),
@@ -1400,7 +1464,8 @@ themeSetting.background = (parent) => {
         { id: 'theme-background-type-color', labelText: message.get('menuContentThemeBackgroundTypeColor'), value: 'color' },
         { id: 'theme-background-type-gradient', labelText: message.get('menuContentThemeBackgroundTypeGradient'), value: 'gradient' },
         { id: 'theme-background-type-image', labelText: message.get('menuContentThemeBackgroundTypeImage'), value: 'image' },
-        { id: 'theme-background-type-video', labelText: message.get('menuContentThemeBackgroundTypeVideo'), value: 'video' }
+        { id: 'theme-background-type-video', labelText: message.get('menuContentThemeBackgroundTypeVideo'), value: 'video' },
+        { id: 'theme-background-type-pond', labelText: message.get('menuContentThemeBackgroundTypePond'), value: 'pond' }
       ],
       groupName: 'theme-background-type',
       path: 'theme.background.type',
@@ -1410,6 +1475,7 @@ themeSetting.background = (parent) => {
         toolbar.current.update.style();
         themeSetting.disable();
         updateVideoPlayState();
+        updatePondPlayState();
         data.save();
       }
     }),
@@ -1814,6 +1880,63 @@ themeSetting.background = (parent) => {
           }
         })
       }
+    },
+    pond: {
+      animate: new Control_checkbox({
+        object: state.get.current(),
+        id: 'theme-background-pond-animate',
+        path: 'theme.background.pond.animate',
+        labelText: message.get('menuContentThemeBackgroundPondAnimate'),
+        action: () => {
+          theme.background.pond.sync();
+          data.save();
+        }
+      }),
+      themeColors: new Control_checkbox({
+        object: state.get.current(),
+        id: 'theme-background-pond-theme-colors',
+        path: 'theme.background.pond.themeColors',
+        labelText: message.get('menuContentThemeBackgroundPondThemeColors'),
+        description: message.get('menuContentThemeBackgroundPondThemeColorsDescription'),
+        action: () => {
+          theme.background.pond.sync();
+          data.save();
+        }
+      }),
+      opacity: new Control_sliderSlim({
+        object: state.get.current(),
+        path: 'theme.background.pond.opacity',
+        id: 'theme-background-pond-opacity',
+        labelText: message.get('menuContentThemeBackgroundPondOpacity'),
+        value: state.get.current().theme.background.pond.opacity,
+        defaultValue: state.get.default().theme.background.pond.opacity,
+        min: state.get.minMax().theme.background.pond.opacity.min,
+        max: state.get.minMax().theme.background.pond.opacity.max,
+        action: () => {
+          applyCSSVar('theme.background.pond.opacity');
+          data.save();
+        }
+      }),
+      speed: new Control_sliderSlim({
+        object: state.get.current(),
+        path: 'theme.background.pond.speed',
+        id: 'theme-background-pond-speed',
+        labelText: message.get('menuContentThemeBackgroundPondSpeed'),
+        value: state.get.current().theme.background.pond.speed,
+        defaultValue: state.get.default().theme.background.pond.speed,
+        min: state.get.minMax().theme.background.pond.speed.min,
+        max: state.get.minMax().theme.background.pond.speed.max,
+        action: () => {
+          theme.background.pond.sync();
+          data.save();
+        }
+      }),
+      helper: new Control_helperText({
+        text: [
+          message.get('menuContentThemeBackgroundPondHelperPara1'),
+          message.get('menuContentThemeBackgroundPondHelperPara2')
+        ]
+      })
     }
   };
 
@@ -1902,6 +2025,14 @@ themeSetting.background = (parent) => {
     })
   ]);
 
+  const themeBackgroundPondArea = node('div', [
+    themeSetting.control.background.pond.animate.wrap(),
+    themeSetting.control.background.pond.themeColors.wrap(),
+    themeSetting.control.background.pond.opacity.wrap(),
+    themeSetting.control.background.pond.speed.wrap(),
+    themeSetting.control.background.pond.helper.wrap()
+  ]);
+
   themeSetting.control.background.typeCollapse = new Collapse({
     type: 'radio',
     radioGroup: themeSetting.control.background.type,
@@ -1917,6 +2048,9 @@ themeSetting.background = (parent) => {
     }, {
       id: themeSetting.control.background.type.radioSet[5].radio.value,
       content: themeBackgroundVideoArea
+    }, {
+      id: themeSetting.control.background.type.radioSet[6].radio.value,
+      content: themeBackgroundPondArea
     }]
   });
 
