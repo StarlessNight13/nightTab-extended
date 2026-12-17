@@ -7,6 +7,14 @@ export const normalizeBackgroundPond = pondSettings.normalizeBackgroundPond;
 export const getBackgroundPondSettings = pondSettings.getBackgroundPondSettings;
 export const ensureBackgroundPond = pondSettings.ensureBackgroundPond;
 export const buildBackgroundPondPalette = pondSettings.buildBackgroundPondPalette;
+export const backgroundPondLilies = pondSettings.backgroundPondLilies;
+export const backgroundPondFishKinds = pondSettings.backgroundPondFishKinds;
+export const createPondFish = pondSettings.createPondFish;
+export const createPondFishes = pondSettings.createPondFishes;
+export const stepPondFish = pondSettings.stepPondFish;
+export const stepPondFishes = pondSettings.stepPondFishes;
+export const scalePondFishes = pondSettings.scalePondFishes;
+export const reactPondFishesToRipple = pondSettings.reactPondFishesToRipple;
 
 // Adapted from the ASCII koi pond in koi-newtab by aliplfrh:
 // https://github.com/aliplfrh/koi-newtab
@@ -41,6 +49,17 @@ export const Pond = function ({
   let previous = 0;
 
   const ripples = [];
+
+  // The fish keep their own swimming state between frames. They are
+  // created on the first resize and rescaled with the pond after that.
+  let fishes = [];
+  let fishWidth = 0;
+  let fishHeight = 0;
+  let fishUnit = 0;
+
+  const pondEnv = () => {
+    return { width, height, unit, time, lilies: backgroundPondLilies };
+  };
 
   const settings = () => normalizeBackgroundPond(getSettings());
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -169,18 +188,20 @@ export const Pond = function ({
     });
   };
 
-  const fish = (kind, phase, rate, size, orbit) => {
-    const a = phase + time * rate;
-    const rx = width * orbit;
-    const ry = height * (orbit - .032);
-    const cx = width / 2 + rx * cos(a);
-    const cy = height / 2 + ry * sin(a);
-    const length = unit * size;
-    const direction = atan2(ry * cos(a) * rate, -rx * sin(a) * rate);
+  // The glyph body is drawn around the fish's own position and
+  // heading. The tail beat comes from its swimming state, so it
+  // sculls gently while hovering and thrashes while darting.
+  const drawFish = (subject) => {
+    const kind = subject.kind;
+    const cx = subject.x;
+    const cy = subject.y;
+    const length = unit * subject.size;
+    const direction = subject.heading;
     const c = cos(direction);
     const s = sin(direction);
-    const beat = time * (2.55 + kind * .22) + phase;
-    const depth = .81 + .15 * cos(a * 3 + kind);
+    const beat = subject.beat;
+    const depth = typeof subject.depth === 'number' ? subject.depth : .85;
+    const speedFactor = typeof subject.speedFactor === 'number' ? subject.speedFactor : 1;
     const reachX = length * (.68 * abs(c) + .29 * abs(s));
     const reachY = length * (.68 * abs(s) + .29 * abs(c));
 
@@ -191,7 +212,7 @@ export const Pond = function ({
         return;
       }
 
-      const bend = .15 * t * t * sin(beat - 6.1 * t) + .012 * cos(beat - 4 * t);
+      const bend = (.42 + .58 * min(1.2, speedFactor)) * (.15 * t * t * sin(beat - 6.1 * t) + .012 * cos(beat - 4 * t));
       const side = (v * c - u * s) / length - bend;
       const b = abs(side);
       const grain = noise(round(t * 60), round(side * 43));
@@ -251,12 +272,13 @@ export const Pond = function ({
 
     ctx.clearRect(0, 0, width, height);
     water();
-    fish(0, .45, -.147, 1.06, .37);
-    fish(1, 4.02, .13, .85, .396);
-    fish(2, 2.64, -.122, .82, .405);
-    lily(.43, .13, .277, -1.55, true);
-    lily(.105, .46, .208, -.98, true);
-    lily(.72, .854, .306, -2.26, false);
+    for (const subject of fishes) {
+      drawFish(subject);
+    }
+
+    for (const pad of backgroundPondLilies) {
+      lily(pad.x, pad.y, pad.size, pad.angle, pad.flower);
+    }
   };
 
   const resize = () => {
@@ -272,6 +294,16 @@ export const Pond = function ({
     unit = min(width * .31, height * .39, max(165, width * .222));
     dx = max(3.5, unit / 58);
     dy = dx * 1.55;
+
+    if (!fishes.length) {
+      fishes = createPondFishes({ width, height, unit });
+    } else if (fishWidth && fishHeight) {
+      scalePondFishes(fishes, { width: fishWidth, height: fishHeight, unit: fishUnit }, { width, height, unit });
+    }
+
+    fishWidth = width;
+    fishHeight = height;
+    fishUnit = unit;
 
     ctx.font = `${dx * 1.78}px Consolas, monospace`;
     ctx.textBaseline = 'middle';
@@ -290,7 +322,14 @@ export const Pond = function ({
     }
 
     if (now - previous >= 1000 / 24 - 1) {
-      time += min(.1, (now - previous) / 1000) * (settings().speed / 100);
+      const dt = min(.1, (now - previous) / 1000) * (settings().speed / 100);
+
+      time += dt;
+
+      if (dt > 0 && fishes.length) {
+        stepPondFishes(fishes, pondEnv(), dt);
+      }
+
       previous = now;
       paint();
     }
@@ -347,6 +386,12 @@ export const Pond = function ({
     }
 
     ripples.push({ x: event.clientX, y: event.clientY, start: time });
+
+    // The ripple is news to the fish too: nearby ones scatter and
+    // the nearest curious one comes to investigate.
+    if (fishes.length) {
+      reactPondFishesToRipple(fishes, pondEnv(), { x: event.clientX, y: event.clientY });
+    }
   };
 
   this.bind = {};
