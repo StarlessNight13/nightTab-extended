@@ -21,7 +21,7 @@ import { applyCSSState } from '../../utility/applyCSSState';
 
 import './index.css';
 
-export const ToolbarControl = function() {
+export const ToolbarControl = function({ onHideUI = false } = {}) {
 
   this.element = {
     toolbar: node('div|class:toolbar'),
@@ -79,6 +79,19 @@ export const ToolbarControl = function() {
         header.edit.toggle();
         this.update.edit();
         data.save();
+      }
+    }),
+    hideUI: new Button({
+      title: message.get('toolbarHideUI'),
+      text: message.get('toolbarHideUI'),
+      srOnly: true,
+      iconName: 'eyeOff',
+      classList: ['toolbar-item'],
+      style: ['line'],
+      func: () => {
+        if (onHideUI) {
+          onHideUI();
+        }
       }
     }),
     setting: new Button({
@@ -157,6 +170,8 @@ export const ToolbarControl = function() {
       }
 
     }
+
+    this.element.group.appendChild(this.control.button.hideUI.button);
 
     this.element.group.appendChild(this.control.button.setting.button);
 
@@ -245,7 +260,7 @@ export const ToolbarControl = function() {
 
           switch (state.get.current().toolbar.location) {
             case 'corner': {
-              let angle = state.get.current().theme.background.gradient.angle;
+              const angle = state.get.current().theme.background.gradient.angle;
 
               switch (state.get.current().toolbar.position) {
 
@@ -294,6 +309,7 @@ export const ToolbarControl = function() {
 
       this.control.button.accent.inputButtonStyle.update(['dot', 'link']);
       this.control.button.edit.style.update(['line', 'link']);
+      this.control.button.hideUI.style.update(['line', 'link']);
       this.control.button.setting.style.update(['link']);
       this.control.button.add.buttonStyle.update(['link']);
 
@@ -303,6 +319,7 @@ export const ToolbarControl = function() {
 
       this.control.button.accent.inputButtonStyle.update(['dot', 'line']);
       this.control.button.edit.style.update(['line']);
+      this.control.button.hideUI.style.update(['line']);
       this.control.button.setting.style.update(['line']);
       this.control.button.add.buttonStyle.update(['line']);
 

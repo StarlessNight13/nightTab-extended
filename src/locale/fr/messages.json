@@ -647,6 +647,10 @@
     "message": "Speed",
     "description": "Range background pond speed."
   },
+  "menuContentThemeBackgroundPondFishSize": {
+    "message": "Fish size",
+    "description": "Range background pond fish size."
+  },
   "menuContentThemeBackgroundPondHelperPara1": {
     "message": "An ASCII koi pond: fish made of characters swim around lily pads. Click an empty area of the page to make ripples.",
     "description": "Helper text for background pond."
@@ -1594,6 +1598,14 @@
   "menuContentBookmarkStyleListDescription": {
     "message": "Tuiles marque-pages courtes et larges.",
     "description": "Description for bookmark list style."
+  },
+  "menuContentBookmarkStyleDockLabel": {
+    "message": "Dock",
+    "description": "Label for bookmark dock style."
+  },
+  "menuContentBookmarkStyleDockDescription": {
+    "message": "Bookmark icons lined up in a dock bar for each group.",
+    "description": "Description for bookmark dock style."
   },
   "menuContentBookmarkOrientationTop": {
     "message": "Haut",
@@ -2667,6 +2679,14 @@
   "toolbarSetting": {
     "message": "Ouvrir le menu des paramètres",
     "description": "Button for toolbar to open settings menu."
+  },
+  "toolbarHideUI": {
+    "message": "Hide UI",
+    "description": "Button for toolbar to hide the interface."
+  },
+  "toolbarShowUI": {
+    "message": "Show UI",
+    "description": "Button to show the interface after it was hidden."
   },
   "dataFormDescription": {
     "message": "Vous pouvez restaurer tout ou partie d'un fichier de sauvegarde. Les données suivantes seront restaurées :",

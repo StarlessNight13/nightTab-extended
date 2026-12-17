@@ -211,6 +211,8 @@ export const CustomThemeTile = function({
 
         themeSetting.control.background.pond.speed.update();
 
+        themeSetting.control.background.pond.fishSize.update();
+
         themeSetting.control.opacity.general.update();
 
         themeSetting.control.opacity.toolbar.update();

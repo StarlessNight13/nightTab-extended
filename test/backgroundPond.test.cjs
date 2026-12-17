@@ -24,17 +24,19 @@ test('defaults pond settings when none are saved yet', () => {
 
 test('keeps valid pond settings and clamps numeric ranges', () => {
   assert.deepEqual(
-    normalizeBackgroundPond({ opacity: 40, speed: 150, animate: false, themeColors: true }),
-    { opacity: 40, speed: 150, animate: false, themeColors: true }
+    normalizeBackgroundPond({ opacity: 40, speed: 150, fishSize: 130, animate: false, themeColors: true }),
+    { opacity: 40, speed: 150, fishSize: 130, animate: false, themeColors: true }
   );
   assert.deepEqual(
-    normalizeBackgroundPond({ opacity: -10, speed: 999, animate: 'yes', themeColors: 'yes' }),
-    { opacity: 0, speed: 200, animate: true, themeColors: false }
+    normalizeBackgroundPond({ opacity: -10, speed: 999, fishSize: 999, animate: 'yes', themeColors: 'yes' }),
+    { opacity: 0, speed: 200, fishSize: 200, animate: true, themeColors: false }
   );
   assert.deepEqual(
-    normalizeBackgroundPond({ opacity: 'nope', speed: NaN, animate: 0 }),
+    normalizeBackgroundPond({ opacity: 'nope', speed: NaN, fishSize: 'nope', animate: 0 }),
     backgroundPondDefault
   );
+  assert.equal(normalizeBackgroundPond({ fishSize: 10 }).fishSize, 50);
+  assert.equal(normalizeBackgroundPond({ fishSize: 175 }).fishSize, 175);
 });
 
 test('fills pond settings into backgrounds from presets and older saves', () => {
@@ -46,7 +48,7 @@ test('fills pond settings into backgrounds from presets and older saves', () => 
 
   const savedBackground = { pond: { opacity: 25 } };
 
-  assert.deepEqual(ensureBackgroundPond(savedBackground), { opacity: 25, speed: 100, animate: true, themeColors: false });
+  assert.deepEqual(ensureBackgroundPond(savedBackground), { opacity: 25, speed: 100, fishSize: 100, animate: true, themeColors: false });
 });
 
 test('reading settings does not mutate the saved background', () => {

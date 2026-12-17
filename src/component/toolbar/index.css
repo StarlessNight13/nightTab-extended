@@ -1,0 +1,26 @@
+html.is-ui-hidden .layout,
+html.is-ui-hidden .toolbar {
+  display: none;
+}
+
+.toolbar-ui-restore {
+  position: fixed;
+  top: var(--toolbar-position-offset, 1em);
+  right: var(--toolbar-position-offset, 1em);
+  z-index: var(--z-index-toolbar);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--layout-transition-extra-fast), visibility var(--layout-transition-extra-fast);
+}
+
+html.is-ui-hidden .toolbar-ui-restore {
+  visibility: visible;
+  opacity: 0.55;
+  pointer-events: auto;
+}
+
+html.is-ui-hidden .toolbar-ui-restore:hover,
+html.is-ui-hidden .toolbar-ui-restore:focus-visible {
+  opacity: 1;
+}

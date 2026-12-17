@@ -8,6 +8,11 @@
   --group-cell-height: 4em;
 }
 
+.is-bookmark-style-dock {
+  --group-cell-width: 4.5em;
+  --group-cell-height: 5em;
+}
+
 .group {
   display: flex;
   gap: 0;
@@ -100,6 +105,35 @@
 }
 
 .is-group-collapse .group-body {
+  display: none;
+}
+
+/* Dock display: a group's body becomes a pill shaped bar holding
+   that group's bookmark icons in a row, hugging its contents. The
+   docks themselves are pinned to the bottom centre of the screen
+   (see .bookmark-group), so each heading centres over its dock
+   regardless of the group area justification. */
+.is-bookmark-style-dock .group-body {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: initial;
+  gap: .5em;
+  padding: .6em .8em;
+  background-color: hsla(var(--bookmark-color), .35);
+  border-radius: 2em;
+}
+
+.is-bookmark-style-dock .group-header {
+  flex-direction: row;
+  justify-content: center;
+}
+
+.is-group-collapse.is-bookmark-style-dock .group-body {
   display: none;
 }
 

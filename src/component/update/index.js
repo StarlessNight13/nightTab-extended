@@ -629,7 +629,7 @@ update.mod['7.5.0'] = function(data) {
 
 update.mod['7.7.0'] = function(data) {
 
-  const pond = { opacity: 100, speed: 100, animate: true, themeColors: false };
+  const pond = { opacity: 100, speed: 100, fishSize: 100, animate: true, themeColors: false };
 
   if (data.state.theme && data.state.theme.background) {
 

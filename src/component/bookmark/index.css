@@ -21,6 +21,13 @@
   --bookmark-url-height: 1.5em;
 }
 
+.is-bookmark-style-dock {
+  --bookmark-edit-height-tall: 2em;
+  --bookmark-edit-height-short: 2em;
+  --bookmark-edit-height: var(--bookmark-edit-height-short);
+  --bookmark-url-height: 1.5em;
+}
+
 .is-bookmark-style-block {
   --bookmark-url-height: 2.25em;
 }
@@ -103,6 +110,39 @@
   justify-content: flex-end;
 }
 
+/* Dock display: the groups stack as docks pinned to the bottom
+   centre of the screen, whatever the layout alignment or group
+   justification. The bookmark area itself takes up no space in
+   the layout any more, and the header/bookmark divider goes too. */
+.is-bookmark-style-dock .bookmark-area {
+  padding: 0;
+}
+
+/* The pinned dock is foreground UI: keep it above the header if a
+   tall dock stack or edit mode reaches up into it. */
+.is-bookmark-style-dock .layout-bookmark {
+  z-index: 3;
+}
+
+.is-bookmark-style-dock .layout-divider {
+  display: none;
+}
+
+.is-bookmark-style-dock .bookmark-group {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--layout-space) * var(--layout-padding));
+  transform: translateX(-50%);
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: calc(100vw - 2em);
+  max-height: calc(100vh - 2em);
+  overflow-y: auto;
+}
+
 .bookmark {
   font-size: 1em;
   position: relative;
@@ -132,6 +172,73 @@
 .is-bookmark-hoverscale-show:not(.is-bookmark-edit) .bookmark:active {
   transform: scale(1.04);
   transition: none;
+}
+
+/* Dock display tiles: small icon tiles sitting on the group's dock
+   bar. The tile face is transparent so the icons rest on the bar,
+   names are kept to a single truncated line under the icon, and a
+   hovered tile grows up from the bar like a dock icon. */
+.is-bookmark-style-dock .bookmark:not(.bookmark-preview) {
+  width: 4.5em;
+  height: 5em;
+  flex: none;
+}
+
+.is-bookmark-style-dock .bookmark-link {
+  padding: .5em;
+}
+
+/* While editing, dock tiles grow so all five tile controls fit. */
+.is-bookmark-edit.is-bookmark-style-dock .bookmark:not(.bookmark-preview) {
+  width: 9em;
+  height: 7em;
+}
+
+.is-bookmark-style-dock .bookmark-front {
+  background-color: transparent;
+}
+
+/* The tile back carries the hover URL strip and the edit controls
+   on an accent background. Keep it transparent in a dock so its
+   clipped strip does not show through the transparent face; the
+   accent returns on hover/focus and in edit mode, where those
+   strips are revealed. */
+.is-bookmark-style-dock .bookmark-back {
+  background-color: transparent;
+}
+
+.is-bookmark-edit.is-bookmark-style-dock .bookmark-back,
+.is-bookmark-style-dock .bookmark:focus .bookmark-back,
+.is-bookmark-style-dock .bookmark:focus-within .bookmark-back,
+.is-bookmark-style-dock .bookmark:hover .bookmark-back {
+  background-color: rgb(var(--theme-accent));
+}
+
+.is-bookmark-style-dock .bookmark-display {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.is-bookmark-style-dock .bookmark-display-name {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.is-bookmark-style-dock .bookmark-display-name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-bookmark-style-dock.is-bookmark-hoverscale-show:not(.is-bookmark-edit) .bookmark {
+  transform-origin: center bottom;
+}
+
+.is-bookmark-style-dock.is-bookmark-hoverscale-show:not(.is-bookmark-edit) .bookmark:focus,
+.is-bookmark-style-dock.is-bookmark-hoverscale-show:not(.is-bookmark-edit) .bookmark:focus-within,
+.is-bookmark-style-dock.is-bookmark-hoverscale-show:not(.is-bookmark-edit) .bookmark:hover {
+  transform: scale(1.18);
 }
 
 @media (min-width: 900px) {
@@ -814,7 +921,8 @@
   grid-template-rows: repeat(2, 1fr);
 }
 
-.is-bookmark-style-list .bookmark-control {
+.is-bookmark-style-list .bookmark-control,
+.is-bookmark-style-dock .bookmark-control {
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: 1fr;
 }
@@ -950,23 +1058,28 @@
   grid-row: 2;
 }
 
-.is-bookmark-style-list .bookmark-control-left {
+.is-bookmark-style-list .bookmark-control-left,
+.is-bookmark-style-dock .bookmark-control-left {
   grid-column: 1;
 }
 
-.is-bookmark-style-list .bookmark-control-sort {
+.is-bookmark-style-list .bookmark-control-sort,
+.is-bookmark-style-dock .bookmark-control-sort {
   grid-column: 2;
 }
 
-.is-bookmark-style-list .bookmark-control-right {
+.is-bookmark-style-list .bookmark-control-right,
+.is-bookmark-style-dock .bookmark-control-right {
   grid-column: 3;
 }
 
-.is-bookmark-style-list .bookmark-control-edit {
+.is-bookmark-style-list .bookmark-control-edit,
+.is-bookmark-style-dock .bookmark-control-edit {
   grid-column: 4;
 }
 
-.is-bookmark-style-list .bookmark-control-remove {
+.is-bookmark-style-list .bookmark-control-remove,
+.is-bookmark-style-dock .bookmark-control-remove {
   grid-column: 5;
 }
 

@@ -244,7 +244,8 @@ bookmarkSetting.style = (parent) => {
     object: state.get.current(),
     radioGroup: [
       { id: 'bookmark-style-block', labelText: message.get('menuContentBookmarkStyleBlockLabel'), description: message.get('menuContentBookmarkStyleBlockDescription'), value: 'block' },
-      { id: 'bookmark-style-list', labelText: message.get('menuContentBookmarkStyleListLabel'), description: message.get('menuContentBookmarkStyleListDescription'), value: 'list' }
+      { id: 'bookmark-style-list', labelText: message.get('menuContentBookmarkStyleListLabel'), description: message.get('menuContentBookmarkStyleListDescription'), value: 'list' },
+      { id: 'bookmark-style-dock', labelText: message.get('menuContentBookmarkStyleDockLabel'), description: message.get('menuContentBookmarkStyleDockDescription'), value: 'dock' }
     ],
     groupName: 'bookmark-style',
     path: 'bookmark.style',
@@ -258,6 +259,10 @@ bookmarkSetting.style = (parent) => {
 
         case 'list':
           bookmark.direction.mod.horizontal();
+          break;
+
+        case 'dock':
+          bookmark.direction.mod.vertical();
           break;
 
       }

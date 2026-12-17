@@ -14,6 +14,24 @@
   color: hsl(var(--theme-accent-text));
 }
 
+/* This is an app-like page, not a document: text cannot be selected
+   by dragging over it. Editable fields keep native selection so
+   typing, searching and form text still behave normally. */
+*,
+*::before,
+*::after {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 html,
 body {
   background-color: hsl(var(--theme-primary-010));

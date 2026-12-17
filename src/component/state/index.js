@@ -97,7 +97,7 @@ state.default = {
       },
       image: { source: 'url', url: '', upload: { name: '', data: '' }, blur: 0, grayscale: 0, scale: 100, accent: 0, opacity: 100, vignette: { opacity: 0, start: 90, end: 70 } },
       video: { url: '', blur: 0, grayscale: 0, scale: 100, accent: 0, opacity: 100, vignette: { opacity: 0, start: 90, end: 70 } },
-      pond: { opacity: 100, speed: 100, animate: true, themeColors: false }
+      pond: { opacity: 100, speed: 100, fishSize: 100, animate: true, themeColors: false }
     },
     opacity: { general: 100 },
     layout: { color: { by: 'theme', hsl: { h: 0, s: 0, l: 0 }, rgb: { r: 0, g: 0, b: 0 }, blur: 0, opacity: 10 }, divider: { size: 0 } },
@@ -205,7 +205,7 @@ state.minMax = {
       },
       image: { blur: { min: 0, max: 200 }, grayscale: { min: 0, max: 100 }, scale: { min: 100, max: 400 }, accent: { min: 0, max: 100 }, opacity: { min: 0, max: 100 }, vignette: { opacity: { min: 0, max: 100 }, start: { min: 0, max: 100 }, end: { min: 0, max: 100 } } },
       video: { blur: { min: 0, max: 200 }, grayscale: { min: 0, max: 100 }, scale: { min: 100, max: 400 }, accent: { min: 0, max: 100 }, opacity: { min: 0, max: 100 }, vignette: { opacity: { min: 0, max: 100 }, start: { min: 0, max: 100 }, end: { min: 0, max: 100 } } },
-      pond: { opacity: { min: 0, max: 100 }, speed: { min: 0, max: 200 } }
+      pond: { opacity: { min: 0, max: 100 }, speed: { min: 0, max: 200 }, fishSize: { min: 50, max: 200 } }
     },
     radius: { min: 0, max: 500 },
     shadow: { min: 0, max: 300 },
@@ -240,7 +240,7 @@ state.option = {
   bookmark: {
     item: { justify: ['left', 'center', 'right'] },
     orientation: ['top', 'bottom'],
-    style: ['block', 'list']
+    style: ['block', 'list', 'dock']
   },
   group: {
     area: { justify: ['left', 'center', 'right'] },

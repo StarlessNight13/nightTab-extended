@@ -17,6 +17,10 @@ const keyboard = {};
 keyboard.esc = new KeyboardShortcut({
   keycode: 27,
   action: () => {
+    if (toolbar.ui.hidden) {
+      toolbar.ui.show();
+      return;
+    }
     if (state.get.current().bookmark.edit && !state.get.current().modal && !state.get.current().menu) {
       bookmark.edit.close();
       group.edit.close();

@@ -17,7 +17,8 @@
   flex-direction: column;
 }
 
-.is-bookmark-style-list .group-empty {
+.is-bookmark-style-list .group-empty,
+.is-bookmark-style-dock .group-empty {
   flex-direction: row;
 }
 

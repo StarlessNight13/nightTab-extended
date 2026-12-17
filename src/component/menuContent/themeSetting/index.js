@@ -250,6 +250,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.pond.themeColors.disable();
       themeSetting.control.background.pond.opacity.disable();
       themeSetting.control.background.pond.speed.disable();
+      themeSetting.control.background.pond.fishSize.disable();
       themeSetting.control.background.pond.helper.disable();
       themeSetting.control.background.gradient.angle.disable();
       themeSetting.control.background.gradient.start.disable();
@@ -1931,6 +1932,20 @@ themeSetting.background = (parent) => {
           data.save();
         }
       }),
+      fishSize: new Control_sliderSlim({
+        object: state.get.current(),
+        path: 'theme.background.pond.fishSize',
+        id: 'theme-background-pond-fish-size',
+        labelText: message.get('menuContentThemeBackgroundPondFishSize'),
+        value: state.get.current().theme.background.pond.fishSize,
+        defaultValue: state.get.default().theme.background.pond.fishSize,
+        min: state.get.minMax().theme.background.pond.fishSize.min,
+        max: state.get.minMax().theme.background.pond.fishSize.max,
+        action: () => {
+          theme.background.pond.sync();
+          data.save();
+        }
+      }),
       helper: new Control_helperText({
         text: [
           message.get('menuContentThemeBackgroundPondHelperPara1'),
@@ -2030,6 +2045,7 @@ themeSetting.background = (parent) => {
     themeSetting.control.background.pond.themeColors.wrap(),
     themeSetting.control.background.pond.opacity.wrap(),
     themeSetting.control.background.pond.speed.wrap(),
+    themeSetting.control.background.pond.fishSize.wrap(),
     themeSetting.control.background.pond.helper.wrap()
   ]);
 
